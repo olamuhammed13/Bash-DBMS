@@ -1,12 +1,6 @@
 
 #!/bin/bash
-cd "$(dirname "$0")" || exit 1
-mkdir -p databases
-for f in ./*.sh; do
-    case $f in ./main.sh|./sql.sh|./gui.sh) continue ;; esac
-    source "$f"
-done
-sql_loop
+
 # Run a DDL SQL command, e.g. sql_ddl "SHOW TABLES;"
 sql_ddl() {
     # Remove the ; at the end
@@ -56,3 +50,12 @@ sql_ddl() {
             echo "Unknown command" ;;
     esac
 }
+
+
+cd "$(dirname "$0")" || exit 1
+mkdir -p databases
+for f in ./*.sh; do
+    case $f in ./main.sh|./sql.sh|./gui.sh) continue ;; esac
+    source "$f"
+done
+sql_loop
