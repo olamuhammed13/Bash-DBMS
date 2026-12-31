@@ -4,6 +4,7 @@ mkdir -p databases
 
 for f in ./*.sh; do
     [[ $f == ./main.sh ]] && continue
+    [[ $f == ./sql.sh || $f == ./gui.sh ]] && continue
     source "$f"
 done
 
