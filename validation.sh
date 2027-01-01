@@ -20,3 +20,6 @@ valid_name() {
         return 1
     fi
 }
+pk_exists() {
+    awk -F'|' -v key="$2" '$1 "" == key "" {found=1} END {exit !found}' "$DB/$1.data"
+}
