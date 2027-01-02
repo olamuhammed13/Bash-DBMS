@@ -26,6 +26,10 @@ sql_delete_row() {      # DELETE FROM t WHERE id = 1;
     delete_row <<< "$table"$'\n'"$key"
 }
 gui_delete_row() {
-    echo "TODO: gui_delete_row"
+    local table key result
+    if [[ -z $DB ]]; then zenity --error --text="Connect to a database first"; return 1; fi
+    table=$(zenity --entry --title="Delete Row" --text="Table name:") || return
+    key=$(zenity --entry --title="Delete Row" --text="Primary key:") || return
+    result=$(delete_row <<< "$table"$'\n'"$key")
+    zenity --info --text="$result"
 }
-
