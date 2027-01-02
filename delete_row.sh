@@ -14,10 +14,17 @@ delete_row() {
         mv -- "$DB/$table.tmp" "$DB/$table.data"
     echo "Row deleted"
 }
-sql_delete_row() {
-    echo "TODO: sql_delete_row"
+sql_delete_row() {      # DELETE FROM t WHERE id = 1;
+    local cmd=${1%;} pk
+    local re='^[Dd][Ee][Ll][Ee][Tt][Ee] +[Ff][Rr][Oo][Mm] +([^ ]+) +[Ww][Hh][Ee][Rr][Ee] +([A-Za-z0-9_]+) *= *(.*[^ ]) *$'
+    if [[ -z $DB ]]; then echo "Connect to a database first"; return 1; fi
+    if [[ ! $cmd =~ $re ]]; then echo "Syntax error"; return 1; fi
+    local table=${BASH_REMATCH[1]} column=${BASH_REMATCH[2]} key=${BASH_REMATCH[3]}
+    key=${key#\'}; key=${key%\'}
+    pk=$(head -n1 "$DB/$table.meta" 2>/dev/null)
+    if [[ -n $pk && $column != "${pk%%|*}" ]]; then echo "WHERE must use the primary key"; return 1; fi
+    delete_row <<< "$table"$'\n'"$key"
 }
-
 gui_delete_row() {
     echo "TODO: gui_delete_row"
 }

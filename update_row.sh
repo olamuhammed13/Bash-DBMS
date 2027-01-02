@@ -29,10 +29,19 @@ update_row() {
         mv -- "$DB/$table.tmp" "$DB/$table.data"
     echo "Row updated"
 }
-sql_update_row() {
-    echo "TODO: sql_update_row"
+sql_update_row() {      # UPDATE t SET name = Sara WHERE id = 2;
+    local cmd=${1%;} pk
+    local re='^[Uu][Pp][Dd][Aa][Tt][Ee] +([^ ]+) +[Ss][Ee][Tt] +([A-Za-z0-9_]+) *= *(.*[^ ]) +[Ww][Hh][Ee][Rr][Ee] +([A-Za-z0-9_]+) *= *(.*[^ ]) *$'
+    if [[ -z $DB ]]; then echo "Connect to a database first"; return 1; fi
+    if [[ ! $cmd =~ $re ]]; then echo "Syntax error"; return 1; fi
+    local table=${BASH_REMATCH[1]} column=${BASH_REMATCH[2]} value=${BASH_REMATCH[3]}
+    local where=${BASH_REMATCH[4]} key=${BASH_REMATCH[5]}
+    value=${value#\'}; value=${value%\'}
+    key=${key#\'}; key=${key%\'}
+    pk=$(head -n1 "$DB/$table.meta" 2>/dev/null)
+    if [[ -n $pk && $where != "${pk%%|*}" ]]; then echo "WHERE must use the primary key"; return 1; fi
+    update_row <<< "$table"$'\n'"$key"$'\n'"$column"$'\n'"$value"
 }
-
 gui_update_row() {
     echo "TODO: gui_update_row"
 }
