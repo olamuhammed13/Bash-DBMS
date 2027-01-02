@@ -43,6 +43,12 @@ sql_update_row() {      # UPDATE t SET name = Sara WHERE id = 2;
     update_row <<< "$table"$'\n'"$key"$'\n'"$column"$'\n'"$value"
 }
 gui_update_row() {
-    echo "TODO: gui_update_row"
+    local table key column value result
+    if [[ -z $DB ]]; then zenity --error --text="Connect to a database first"; return 1; fi
+    table=$(zenity --entry --title="Update Row" --text="Table name:") || return
+    key=$(zenity --entry --title="Update Row" --text="Primary key:") || return
+    column=$(zenity --entry --title="Update Row" --text="Column name:") || return
+    value=$(zenity --entry --title="Update Row" --text="New value:") || return
+    result=$(update_row <<< "$table"$'\n'"$key"$'\n'"$column"$'\n'"$value")
+    zenity --info --text="$result"
 }
-

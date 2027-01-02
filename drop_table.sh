@@ -17,6 +17,10 @@ sql_drop_table() {      # DROP TABLE name;
     drop_table <<< "$table"$'\ny'
 }
 gui_drop_table() {
-    echo "TODO: gui_drop_table"
+    local table result
+    if [[ -z $DB ]]; then zenity --error --text="Connect to a database first"; return 1; fi
+    table=$(zenity --entry --title="Drop Table" --text="Table name:") || return
+    zenity --question --text="Drop $table?" || return
+    result=$(drop_table <<< "$table"$'\ny')
+    zenity --info --text="$result"
 }
-
